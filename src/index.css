@@ -1,0 +1,125 @@
+/* Базовые стили — для телефона, медиазапросы расширяют макет */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #222;
+  background: #f5f3f0;
+}
+
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.page__header {
+  margin-bottom: 16px;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.categories__button {
+  min-height: 44px;
+  padding: 0 16px;
+  font: inherit;
+  color: #222;
+  background: #fff;
+  border: 1px solid #d8d3cc;
+  border-radius: 22px;
+  cursor: pointer;
+}
+
+.categories__button[aria-pressed='true'] {
+  color: #fff;
+  background: #2f5d50;
+  border-color: #2f5d50;
+}
+
+.catalog {
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.08);
+}
+
+.card__image {
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  background: #ece8e2;
+}
+
+.card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+}
+
+.card__category,
+.card__specs {
+  font-size: 0.875rem;
+  color: #6f6a64;
+}
+
+.card__title {
+  font-size: 1.25rem;
+}
+
+.card__price {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.card__button {
+  min-height: 48px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: #2f5d50;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.card__button:disabled {
+  color: #6f6a64;
+  background: #e4e0da;
+  cursor: default;
+}
+
+@media (min-width: 600px) {
+  .page {
+    padding: 24px;
+  }
+
+  .catalog {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .catalog {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
